@@ -188,6 +188,10 @@ sources are vendored. To upgrade:</p>
 <p>then update <code>Config/polyglotSQL/upstream</code> in
 <code>DESCRIPTION</code>, run the test suite, and check
 <code><a href="../reference/polyglot_version.html">polyglot_version()</a></code> reports the new version.</p>
+<p>The script also applies the patches in
+<code>tools/vendor-patches/</code> to the vendored crates and stops if
+one no longer applies; remove a patch once the upstream release includes
+its fix.</p>
 </div>
 </div>
 <div class="section level2">

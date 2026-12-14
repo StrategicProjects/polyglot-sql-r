@@ -105,6 +105,10 @@ suite, and check
 [`polyglot_version()`](https://strategicprojects.github.io/polyglot-sql-r/reference/polyglot_version.md)
 reports the new version.
 
+The script also applies the patches in `tools/vendor-patches/` to the
+vendored crates and stops if one no longer applies; remove a patch once
+the upstream release includes its fix.
+
 ## Verifying an installation
 
 ``` r

@@ -54,6 +54,7 @@
 <li>Deeply nested CTEs no longer overflow the stack during transpilation, and query analysis uses less memory on long CTE chains.</li>
 </ul></li>
 <li>Behavior changes inherited from the engine: SQLite parsing now rejects a parenthesized query immediately after <code>UNION</code>, <code>INTERSECT</code> or <code>EXCEPT</code>, as SQLite itself does; in <code><a href="../reference/sql_analyze.html">sql_analyze()</a></code>, column uses inside a scalar subquery of the select list identify the containing projection in their scope path.</li>
+<li>The vendored <code>polyglot-sql</code> sources carry one local patch (<code>for_each_child_mut</code> in <code>ast_children.rs</code> takes its visitor as a trait object). Engine versions 0.14.5 and 0.14.6 otherwise generate a few hundred copies of the syntax-tree walker, which made an optimized build about six times slower (around 50 instead of 8 minutes on a recent laptop) and the library larger. Results and run time are unchanged. Reported upstream as <a href="https://github.com/tobilg/polyglot/issues/605" class="external-link uri">https://github.com/tobilg/polyglot/issues/605</a>; the patch is listed in <code>inst/COPYRIGHTS</code> and will be dropped once a release includes the fix.</li>
 <li>Windows: the package now links <code>libsynchronization</code>, required by the standard library of recent Rust toolchains on the <code>windows-gnu</code> target.</li>
 </ul></div>
     <div class="section level2">

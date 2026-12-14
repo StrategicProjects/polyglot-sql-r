@@ -51,6 +51,16 @@
   [`sql_analyze()`](https://strategicprojects.github.io/polyglot-sql-r/reference/sql_analyze.md),
   column uses inside a scalar subquery of the select list identify the
   containing projection in their scope path.
+- The vendored `polyglot-sql` sources carry one local patch
+  (`for_each_child_mut` in `ast_children.rs` takes its visitor as a
+  trait object). Engine versions 0.14.5 and 0.14.6 otherwise generate a
+  few hundred copies of the syntax-tree walker, which made an optimized
+  build about six times slower (around 50 instead of 8 minutes on a
+  recent laptop) and the library larger. Results and run time are
+  unchanged. Reported upstream as
+  <https://github.com/tobilg/polyglot/issues/605>; the patch is listed
+  in `inst/COPYRIGHTS` and will be dropped once a release includes the
+  fix.
 - Windows: the package now links `libsynchronization`, required by the
   standard library of recent Rust toolchains on the `windows-gnu`
   target.
