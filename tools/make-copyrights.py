@@ -5,12 +5,14 @@ Run from src/rust (as tools/update-vendor.sh does) with a populated vendor/
 directory. Collects every crate's name, version, license expression and
 authors from its Cargo.toml, plus the special upstream attributions.
 """
+import glob
 import os
 import re
 import sys
 
 HERE = os.getcwd()
 VENDOR = os.path.join(HERE, "vendor")
+PATCHES = os.path.normpath(os.path.join(HERE, "..", "..", "tools", "vendor-patches"))
 OUT = os.path.normpath(os.path.join(HERE, "..", "..", "inst", "COPYRIGHTS"))
 
 HEADER = """\
@@ -128,6 +130,28 @@ def main():
             out.write(f"  License: {license_}\n")
             for a in authors:
                 out.write(f"  Author: {a}\n")
+        patches = sorted(glob.glob(os.path.join(PATCHES, "*.patch")))
+        if patches:
+            out.write(
+                "\nLocal modifications to the vendored crates\n"
+                "------------------------------------------\n\n"
+                "The vendored sources differ from the crates.io releases by the\n"
+                "following patches (kept in tools/vendor-patches of the source\n"
+                "repository, <https://github.com/StrategicProjects/polyglot-sql-r>):\n"
+            )
+            for path in patches:
+                with open(path, encoding="utf-8") as fh:
+                    head = fh.read().split("\n---", 1)[0]
+                desc = re.search(r"^Description:\s*(.*)$", head, re.M)
+                files = re.findall(r"^\+\+\+ b/(\S+)", open(path, encoding="utf-8").read(), re.M)
+                up = re.search(r"^Upstream:\s*(.*)$", head, re.M)
+                out.write(f"\n{os.path.basename(path)}\n")
+                if desc:
+                    out.write(f"  {desc.group(1)}\n")
+                for f in files:
+                    out.write(f"  File: {f}\n")
+                if up:
+                    out.write(f"  Reported upstream: {up.group(1)}\n")
         out.write(MIT_NOTICES)
     print(f"wrote {OUT} ({len(rows)} crates)")
 

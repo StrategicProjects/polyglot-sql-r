@@ -24,3 +24,5 @@
 ^.*\.Rproj$
 ^\.Rproj\.user$
 ^CLAUDE\.md$
+^tools/vendor-patches$
+^tools/apply-vendor-patches\.py$

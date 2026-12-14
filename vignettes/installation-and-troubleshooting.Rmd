@@ -108,6 +108,10 @@ tools/update-vendor.sh 0.14.6  # bumps polyglot-sql, re-vendors, re-packs
 then update `Config/polyglotSQL/upstream` in `DESCRIPTION`, run the test
 suite, and check `polyglot_version()` reports the new version.
 
+The script also applies the patches in `tools/vendor-patches/` to the vendored
+crates and stops if one no longer applies; remove a patch once the upstream
+release includes its fix.
+
 ## Verifying an installation
 
 ```{r}

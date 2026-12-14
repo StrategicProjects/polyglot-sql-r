@@ -6,6 +6,10 @@
 #   tools/update-vendor.sh            # re-vendor at the currently pinned version
 #   tools/update-vendor.sh 0.6.3     # bump polyglot-sql to 0.6.3, then re-vendor
 #
+# Patches in tools/vendor-patches/ are applied to the vendored crates on every
+# run; a patch that no longer applies stops the script (remove it once
+# upstream ships the fix).
+#
 # Afterwards:
 #   * update Config/polyglotSQL/upstream in DESCRIPTION to the same version;
 #   * run devtools::test() -- a test asserts the linked version matches;
@@ -48,6 +52,9 @@ cargo vendor --locked vendor > vendor-config.toml.new
 # Normalize the generated config so the Makevars can always use it:
 # cargo prints a [source] config pointing at the vendor dir.
 mv vendor-config.toml.new vendor-config.toml
+
+echo "==> Local patches (tools/vendor-patches)"
+python3 ../../tools/apply-vendor-patches.py
 
 echo "==> License inventory -> inst/COPYRIGHTS"
 python3 ../../tools/make-copyrights.py
