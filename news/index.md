@@ -1,5 +1,60 @@
 # Changelog
 
+## polyglotSQL 0.1.4
+
+- Updated the embedded `polyglot-sql` engine from 0.14.1 to 0.14.6
+  (upstream changelog:
+  <https://github.com/tobilg/polyglot/blob/main/CHANGELOG.md>).
+  Highlights inherited by the R API:
+  - Transpilation from Snowflake to DuckDB is more faithful: `DATEDIFF`
+    keeps time components for sub-day units, `DATEADD` keeps `DATE`
+    results, `CONCAT`/`CONCAT_WS` propagate `NULL`, `REGEXP_LIKE`
+    matches the whole string, `SUBSTR` treats position zero as one,
+    `OBJECT_CONSTRUCT` drops `NULL` entries, `STRTOK_TO_ARRAY` splits on
+    each delimiter character, and `TIMESTAMP_LTZ`/`TIMESTAMP_NTZ` map to
+    supported types.
+  - DuckDB output uses `XOR(a, b)` for bitwise exclusive OR and keeps
+    the parentheses of one-item `IN` lists; generic `DATE_TRUNC` on day
+    and sub-day units stays `DATE_TRUNC` in Spark and Databricks; MySQL
+    `DATE_FORMAT` becomes `TO_CHAR` in PostgreSQL, Redshift and
+    Materialize; temporal casts, `DATEDIFF` and `STRFTIME` translate
+    correctly to SQLite, and division between SQLite, DuckDB, PostgreSQL
+    and T-SQL preserves integer and fractional results.
+  - Lineage and
+    [`sql_analyze()`](https://strategicprojects.github.io/polyglot-sql-r/reference/sql_analyze.md):
+    columns that order an aggregate’s inputs, table-function arguments
+    (Snowflake `LATERAL FLATTEN`), the keys of `DISTINCT`/`DISTINCT ON`,
+    the grouping columns inferred by `GROUP BY ALL` and the implicit
+    grouping of `PIVOT` are reported; Snowflake identifier case folding,
+    `UNPIVOT`, wildcard `ILIKE` patterns, Redshift PartiQL array
+    iteration, tuple `IN` subqueries and merged `USING` keys of outer
+    joins are traced to the right sources.
+    [`sql_openlineage()`](https://strategicprojects.github.io/polyglot-sql-r/reference/sql_openlineage.md)
+    records join keys, filters, grouping keys, window inputs and sort
+    keys as `INDIRECT` dependencies.
+  - Schema validation resolves catalog-qualified tables, checks `PIVOT`/
+    `UNPIVOT` operands, `JOIN ... USING` keys (Spark, Databricks) and
+    ClickHouse `PREWHERE`, respects quoted identifier case, and with
+    type checking detects column-count mismatches in `IN` subqueries.
+  - New syntax accepted: T-SQL prefix aliases
+    (`SELECT [total] = a + b`), `INSERT` without `INTO` and joined
+    deletes; SQL Server, Snowflake, PostgreSQL, Redshift and Databricks
+    `CREATE TABLE` options; Oracle `DEFAULT ... ON CONVERSION ERROR`;
+    ClickHouse `INSERT ... FORMAT Values` without inline rows; DuckDB
+    grouped `SEMI`/`ANTI` joins and `LISTAGG(a, ',' ORDER BY b)`.
+  - Deeply nested CTEs no longer overflow the stack during
+    transpilation, and query analysis uses less memory on long CTE
+    chains.
+- Behavior changes inherited from the engine: SQLite parsing now rejects
+  a parenthesized query immediately after `UNION`, `INTERSECT` or
+  `EXCEPT`, as SQLite itself does; in
+  [`sql_analyze()`](https://strategicprojects.github.io/polyglot-sql-r/reference/sql_analyze.md),
+  column uses inside a scalar subquery of the select list identify the
+  containing projection in their scope path.
+- Windows: the package now links `libsynchronization`, required by the
+  standard library of recent Rust toolchains on the `windows-gnu`
+  target.
+
 ## polyglotSQL 0.1.3
 
 CRAN release: 2026-11-10

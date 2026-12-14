@@ -20,7 +20,7 @@ sql_transpile(
   "SELECT IFNULL(a, b), DATE_FORMAT(d, '%Y-%m-%d') FROM t LIMIT 5",
   from = "mysql", to = "postgres"
 )
-#> [1] "SELECT COALESCE(a, b), TO_CHAR(d, '%Y-%m-%d') FROM t LIMIT 5"
+#> [1] "SELECT COALESCE(a, b), TO_CHAR(d, 'YYYY-MM-DD') FROM t LIMIT 5"
 
 # T-SQL pagination and date functions -> PostgreSQL
 sql_transpile(

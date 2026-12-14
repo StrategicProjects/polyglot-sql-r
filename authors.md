@@ -36,14 +36,14 @@ Source:
 
 Leite A, Wasiliew M, Vasconcelos H, Amorim C, Bezerra D, Nascimento
 Barreto J, Nunes Braz de Oliveira H (2026). *polyglotSQL: SQL Parsing,
-Analysis and Dialect Translation*. R package version 0.1.3,
+Analysis and Dialect Translation*. R package version 0.1.4,
 <https://github.com/StrategicProjects/polyglot-sql-r>.
 
     @Manual{,
       title = {polyglotSQL: SQL Parsing, Analysis and Dialect Translation},
       author = {André Leite and Marcos Wasiliew and Hugo Vasconcelos and Carlos Amorim and Diogo Bezerra and Júlia {Nascimento Barreto} and Hortênsia {Nunes Braz de Oliveira}},
       year = {2026},
-      note = {R package version 0.1.3},
+      note = {R package version 0.1.4},
       url = {https://github.com/StrategicProjects/polyglot-sql-r},
     }
 

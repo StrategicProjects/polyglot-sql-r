@@ -24,7 +24,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">polyglotSQL</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -93,7 +93,7 @@ rewrites them structurally:</p>
 <span>  <span class="st">"SELECT IFNULL(a, b), DATE_FORMAT(d, '%Y-%m-%d') FROM t LIMIT 5"</span>,</span>
 <span>  from <span class="op">=</span> <span class="st">"mysql"</span>, to <span class="op">=</span> <span class="st">"postgres"</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "SELECT COALESCE(a, b), TO_CHAR(d, '%Y-%m-%d') FROM t LIMIT 5"</span></span>
+<span><span class="co">#&gt; [1] "SELECT COALESCE(a, b), TO_CHAR(d, 'YYYY-MM-DD') FROM t LIMIT 5"</span></span>
 <span></span>
 <span><span class="co"># T-SQL pagination and date functions -&gt; PostgreSQL</span></span>
 <span><span class="fu"><a href="../reference/sql_transpile.html">sql_transpile</a></span><span class="op">(</span></span>
