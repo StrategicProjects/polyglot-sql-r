@@ -1,0 +1,22 @@
+Description: build one copy of the derived AST walker in for_each_child_mut
+ polyglot-sql 0.14.5 added dialects::transform_cte_bodies<F>, which calls
+ for_each_child_mut with closures defined inside a generic function. Each
+ transform closure in the crate then instantiates the whole derive-generated
+ visit_expressions_mut walker four more times (228 extra copies), and a
+ release build goes from about 8 to about 50 minutes. Erasing the closure
+ type keeps a single copy. Behavior is unchanged.
+Upstream: https://github.com/tobilg/polyglot/issues/605
+Applies-to: polyglot-sql 0.14.5, 0.14.6
+
+--- a/polyglot-sql/src/ast_children.rs
++++ b/polyglot-sql/src/ast_children.rs
+@@ -52,6 +52,9 @@
+     expression: &mut Expression,
+     mut visitor: impl FnMut(&mut Expression),
+ ) {
++    // Erase the closure type: one copy of the derived AST walker instead of
++    // one per caller closure (and per generic instantiation of the caller).
++    let mut visitor: &mut dyn FnMut(&mut Expression) = &mut visitor;
+     expression.visit_expressions_mut(&mut visitor);
+ }
+ 

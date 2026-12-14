@@ -170,6 +170,18 @@ zmij 1.0.23
   License: MIT
   Author: David Tolnay <dtolnay@gmail.com>
 
+Local modifications to the vendored crates
+------------------------------------------
+
+The vendored sources differ from the crates.io releases by the
+following patches (kept in tools/vendor-patches of the source
+repository, <https://github.com/StrategicProjects/polyglot-sql-r>):
+
+0001-for_each_child_mut-dyn.patch
+  build one copy of the derived AST walker in for_each_child_mut
+  File: polyglot-sql/src/ast_children.rs
+  Reported upstream: https://github.com/tobilg/polyglot/issues/605
+
 Full license texts
 ------------------
 
