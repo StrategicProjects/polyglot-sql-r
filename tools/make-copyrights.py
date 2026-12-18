@@ -111,6 +111,7 @@ def main():
     if not os.path.isdir(VENDOR):
         sys.exit("vendor/ not found; run from src/rust after cargo vendor")
     rows = []
+    extra_texts = {}
     for crate in sorted(os.listdir(VENDOR)):
         ct = os.path.join(VENDOR, crate, "Cargo.toml")
         if not os.path.exists(ct):
@@ -122,6 +123,15 @@ def main():
         license_ = toml_field(text, "license") or "see crate"
         authors = toml_list(text, "authors")
         rows.append((name, version, license_, authors))
+        # Licenses that require their notice with every copy and are not
+        # covered by the MIT texts below: reproduce the crate's LICENSE file.
+        if "Unicode-3.0" in license_:
+            cands = [os.path.join(VENDOR, crate, f) for f in ("LICENSE-UNICODE", "LICENSE")]
+            lf = next((f for f in cands if os.path.exists(f)), None)
+            if lf is None:
+                sys.exit(f"{crate}: {license_} but no LICENSE file to reproduce")
+            with open(lf, encoding="utf-8") as fh:
+                extra_texts.setdefault(fh.read().strip(), []).append(name)
 
     with open(OUT, "w", encoding="utf-8") as out:
         out.write(HEADER)
@@ -153,6 +163,8 @@ def main():
                 if up:
                     out.write(f"  Reported upstream: {up.group(1)}\n")
         out.write(MIT_NOTICES)
+        for text, crates in extra_texts.items():
+            out.write(f"\nLicense of {', '.join(crates)}\n\n{text}\n")
     print(f"wrote {OUT} ({len(rows)} crates)")
 
 

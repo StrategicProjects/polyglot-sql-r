@@ -111,9 +111,9 @@ checksum = "57c0d7b74b563b49d38dae00a0c37d4d6de9b432382b2892f0574ddcae73fd0a"
 
 [[package]]
 name = "polyglot-sql"
-version = "0.14.6"
+version = "0.14.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7ad016b2c17a5d84929b8128d1517767a27c189e6edcdc59e4b39027377f2c7a"
+checksum = "1ceacfee0c4d08540ebd504a615f40d5d972a223ac2049475815702ded2c484d"
 dependencies = [
  "polyglot-sql-ast-derive",
  "serde",
@@ -121,13 +121,14 @@ dependencies = [
  "stacker",
  "thiserror",
  "unicode-segmentation",
+ "yoke",
 ]
 
 [[package]]
 name = "polyglot-sql-ast-derive"
-version = "0.14.6"
+version = "0.14.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2dcf3f4a287d4d961cc58958135c5a9f8703350e7ffa0881ef15162899d98f76"
+checksum = "b2defccd701abb43cd5fff99aa406dd0bd2af1debebf92fd02be0a6caf03eb65"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -232,6 +233,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
 
 [[package]]
+name = "stable_deref_trait"
+version = "1.2.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6ce2be8dc25455e1f91df71bfa12ad37d7af1092ae736f3a6cd0e37bc7810596"
+
+[[package]]
 name = "stacker"
 version = "0.1.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -312,6 +319,22 @@ checksum = "ae137229bcbd6cdf0f7b80a31df61766145077ddf49416a728b02cb3921ff3fc"
 dependencies = [
  "windows-link",
 ]
+
+[[package]]
+name = "yoke"
+version = "0.8.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "417ef3fcf6c300b7dbd25c85531a746931c02ad536f3cf4786ed1e88223340b3"
+dependencies = [
+ "stable_deref_trait",
+ "zerofrom",
+]
+
+[[package]]
+name = "zerofrom"
+version = "0.1.8"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0ec05a11813ea801ff6d75110ad09cd0824ddba17dfe17128ea0d5f68e6c5272"
 
 [[package]]
 name = "zmij"
