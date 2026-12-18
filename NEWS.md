@@ -5,13 +5,14 @@
   Highlights inherited by the R API:
     - `sql_analyze()` and lineage on DuckDB: `*` and `table.*` expand over
       parenthesized joins without an alias and over set operations in `FROM`
-      with parenthesized branches; filter and join references inside parenthesized
-      branches of `UNION`, `INTERSECT` and `EXCEPT` are resolved; `USING` and
-      `NATURAL` joins merge only the keys of their own group and report the
-      keys of both sides; `VALUES` columns without aliases are named `col0`,
-      `col1`, ...; subqueries in `FROM` can reference earlier tables without
-      `LATERAL`; with a schema, schema- and catalog-qualified function calls
-      are no longer reported as input columns.
+      with parenthesized branches; filter and join references inside
+      parenthesized branches of `UNION`, `INTERSECT` and `EXCEPT` are
+      resolved; `USING` and `NATURAL` joins merge only the keys of their own
+      group and report the keys of both sides; `VALUES` columns without
+      aliases are named `col0`, `col1`, ...; subqueries in `FROM` can
+      reference earlier tables without `LATERAL`; with a schema, schema- and
+      catalog-qualified function calls are no longer reported as input
+      columns.
     - Column lineage traces `UNION ALL` queries with more than 64 operands
       back to their base tables, and query analysis uses less memory on long
       chains of set operations and on deeply nested subqueries.
