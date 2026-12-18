@@ -11,7 +11,7 @@ in-process, with no external services.
 library(polyglotSQL)
 polyglot_version()
 #>  polyglotSQL polyglot_sql 
-#>      "0.1.4"     "0.14.6"
+#>      "0.1.5"    "0.14.10"
 ```
 
 ## Your first translation

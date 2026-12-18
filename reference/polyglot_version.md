@@ -20,5 +20,5 @@ package was compiled against).
 ``` r
 polyglot_version()
 #>  polyglotSQL polyglot_sql 
-#>      "0.1.4"     "0.14.6" 
+#>      "0.1.5"    "0.14.10" 
 ```

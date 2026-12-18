@@ -24,7 +24,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">polyglotSQL</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.5</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -184,14 +184,14 @@ update with <code>rustup update stable</code>.</p>
 <p>The upstream crate version is pinned in
 <code>src/rust/Cargo.toml</code> and <code>Cargo.lock</code>, and its
 sources are vendored. To upgrade:</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="ex">tools/update-vendor.sh</span> 0.14.6  <span class="co"># bumps polyglot-sql, re-vendors, re-packs</span></span></code></pre></div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="ex">tools/update-vendor.sh</span> 0.14.10 <span class="co"># bumps polyglot-sql, re-vendors, re-packs</span></span></code></pre></div>
 <p>then update <code>Config/polyglotSQL/upstream</code> in
 <code>DESCRIPTION</code>, run the test suite, and check
 <code><a href="../reference/polyglot_version.html">polyglot_version()</a></code> reports the new version.</p>
-<p>The script also applies the patches in
-<code>tools/vendor-patches/</code> to the vendored crates and stops if
-one no longer applies; remove a patch once the upstream release includes
-its fix.</p>
+<p>The script also applies any patch found in
+<code>tools/vendor-patches/</code> to the vendored crates (none at
+present) and stops if one no longer applies; remove a patch once the
+upstream release includes its fix.</p>
 </div>
 </div>
 <div class="section level2">

@@ -97,7 +97,7 @@ The upstream crate version is pinned in `src/rust/Cargo.toml` and
 `Cargo.lock`, and its sources are vendored. To upgrade:
 
 ``` sh
-tools/update-vendor.sh 0.14.6  # bumps polyglot-sql, re-vendors, re-packs
+tools/update-vendor.sh 0.14.10 # bumps polyglot-sql, re-vendors, re-packs
 ```
 
 then update `Config/polyglotSQL/upstream` in `DESCRIPTION`, run the test
@@ -105,9 +105,9 @@ suite, and check
 [`polyglot_version()`](https://strategicprojects.github.io/polyglot-sql-r/reference/polyglot_version.md)
 reports the new version.
 
-The script also applies the patches in `tools/vendor-patches/` to the
-vendored crates and stops if one no longer applies; remove a patch once
-the upstream release includes its fix.
+The script also applies any patch found in `tools/vendor-patches/` to
+the vendored crates (none at present) and stops if one no longer
+applies; remove a patch once the upstream release includes its fix.
 
 ## Verifying an installation
 

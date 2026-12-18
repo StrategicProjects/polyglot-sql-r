@@ -1,6 +1,45 @@
 # Changelog
 
+## polyglotSQL 0.1.5
+
+- Updated the embedded `polyglot-sql` engine from 0.14.6 to 0.14.10
+  (upstream changelog:
+  <https://github.com/tobilg/polyglot/blob/main/CHANGELOG.md>).
+  Highlights inherited by the R API:
+  - [`sql_analyze()`](https://strategicprojects.github.io/polyglot-sql-r/reference/sql_analyze.md)
+    and lineage on DuckDB: `*` and `table.*` expand over parenthesized
+    joins without an alias and over set operations in `FROM` with
+    parenthesized branches; filter and join references inside
+    parenthesized branches of `UNION`, `INTERSECT` and `EXCEPT` are
+    resolved; `USING` and `NATURAL` joins merge only the keys of their
+    own group and report the keys of both sides; `VALUES` columns
+    without aliases are named `col0`, `col1`, …; subqueries in `FROM`
+    can reference earlier tables without `LATERAL`; with a schema,
+    schema- and catalog-qualified function calls are no longer reported
+    as input columns.
+  - Column lineage traces `UNION ALL` queries with more than 64 operands
+    back to their base tables, and query analysis uses less memory on
+    long chains of set operations and on deeply nested subqueries.
+  - Transpilation: MySQL keeps the requested `DATE_TRUNC` precision;
+    T-SQL and Fabric use `DATETRUNC(ISO_WEEK, x)` for Monday-based weeks
+    and expand select-list aliases in `GROUP BY`; moving CTEs to the top
+    level for Hive, Spark, Databricks, T-SQL and Fabric no longer
+    overflows the stack on deeply nested queries.
+  - DuckDB accepts `TABLESAMPLE 10 PERCENT` and `TABLESAMPLE 10%`
+    without parentheses; generating SQL with line comments such as
+    `--/*/` no longer fails.
+- The local patch to the vendored engine introduced in 0.1.4 is gone:
+  engine 0.14.7 includes the fix for the build-time regression
+  (<https://github.com/tobilg/polyglot/issues/605>), so the vendored
+  sources are again identical to the crates.io releases.
+- `inst/COPYRIGHTS` reproduces the Unicode License v3 notice of the
+  vendored crates distributed under it (`unicode-ident` and the new
+  `yoke` and `zerofrom`, which the engine now uses to share query nodes
+  between scopes).
+
 ## polyglotSQL 0.1.4
+
+CRAN release: 2026-12-14
 
 - Updated the embedded `polyglot-sql` engine from 0.14.1 to 0.14.6
   (upstream changelog:

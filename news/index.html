@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">polyglotSQL</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.5</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -44,7 +44,20 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.1.4" id="polyglotsql-014">polyglotSQL 0.1.4<a class="anchor" aria-label="anchor" href="#polyglotsql-014"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.1.5" id="polyglotsql-015">polyglotSQL 0.1.5<a class="anchor" aria-label="anchor" href="#polyglotsql-015"></a></h2>
+<ul><li>Updated the embedded <code>polyglot-sql</code> engine from 0.14.6 to 0.14.10 (upstream changelog: <a href="https://github.com/tobilg/polyglot/blob/main/CHANGELOG.md" class="external-link uri">https://github.com/tobilg/polyglot/blob/main/CHANGELOG.md</a>). Highlights inherited by the R API:
+<ul><li>
+<code><a href="../reference/sql_analyze.html">sql_analyze()</a></code> and lineage on DuckDB: <code>*</code> and <code>table.*</code> expand over parenthesized joins without an alias and over set operations in <code>FROM</code> with parenthesized branches; filter and join references inside parenthesized branches of <code>UNION</code>, <code>INTERSECT</code> and <code>EXCEPT</code> are resolved; <code>USING</code> and <code>NATURAL</code> joins merge only the keys of their own group and report the keys of both sides; <code>VALUES</code> columns without aliases are named <code>col0</code>, <code>col1</code>, …; subqueries in <code>FROM</code> can reference earlier tables without <code>LATERAL</code>; with a schema, schema- and catalog-qualified function calls are no longer reported as input columns.</li>
+<li>Column lineage traces <code>UNION ALL</code> queries with more than 64 operands back to their base tables, and query analysis uses less memory on long chains of set operations and on deeply nested subqueries.</li>
+<li>Transpilation: MySQL keeps the requested <code>DATE_TRUNC</code> precision; T-SQL and Fabric use <code>DATETRUNC(ISO_WEEK, x)</code> for Monday-based weeks and expand select-list aliases in <code>GROUP BY</code>; moving CTEs to the top level for Hive, Spark, Databricks, T-SQL and Fabric no longer overflows the stack on deeply nested queries.</li>
+<li>DuckDB accepts <code>TABLESAMPLE 10 PERCENT</code> and <code>TABLESAMPLE 10%</code> without parentheses; generating SQL with line comments such as <code>--/*/</code> no longer fails.</li>
+</ul></li>
+<li>The local patch to the vendored engine introduced in 0.1.4 is gone: engine 0.14.7 includes the fix for the build-time regression (<a href="https://github.com/tobilg/polyglot/issues/605" class="external-link uri">https://github.com/tobilg/polyglot/issues/605</a>), so the vendored sources are again identical to the crates.io releases.</li>
+<li>
+<code>inst/COPYRIGHTS</code> reproduces the Unicode License v3 notice of the vendored crates distributed under it (<code>unicode-ident</code> and the new <code>yoke</code> and <code>zerofrom</code>, which the engine now uses to share query nodes between scopes).</li>
+</ul></div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.1.4" id="polyglotsql-014">polyglotSQL 0.1.4<a class="anchor" aria-label="anchor" href="#polyglotsql-014"></a></h2><p class="text-muted">CRAN release: 2026-12-14</p>
 <ul><li>Updated the embedded <code>polyglot-sql</code> engine from 0.14.1 to 0.14.6 (upstream changelog: <a href="https://github.com/tobilg/polyglot/blob/main/CHANGELOG.md" class="external-link uri">https://github.com/tobilg/polyglot/blob/main/CHANGELOG.md</a>). Highlights inherited by the R API:
 <ul><li>Transpilation from Snowflake to DuckDB is more faithful: <code>DATEDIFF</code> keeps time components for sub-day units, <code>DATEADD</code> keeps <code>DATE</code> results, <code>CONCAT</code>/<code>CONCAT_WS</code> propagate <code>NULL</code>, <code>REGEXP_LIKE</code> matches the whole string, <code>SUBSTR</code> treats position zero as one, <code>OBJECT_CONSTRUCT</code> drops <code>NULL</code> entries, <code>STRTOK_TO_ARRAY</code> splits on each delimiter character, and <code>TIMESTAMP_LTZ</code>/<code>TIMESTAMP_NTZ</code> map to supported types.</li>
 <li>DuckDB output uses <code>XOR(a, b)</code> for bitwise exclusive OR and keeps the parentheses of one-item <code>IN</code> lists; generic <code>DATE_TRUNC</code> on day and sub-day units stays <code>DATE_TRUNC</code> in Spark and Databricks; MySQL <code>DATE_FORMAT</code> becomes <code>TO_CHAR</code> in PostgreSQL, Redshift and Materialize; temporal casts, <code>DATEDIFF</code> and <code>STRFTIME</code> translate correctly to SQLite, and division between SQLite, DuckDB, PostgreSQL and T-SQL preserves integer and fractional results.</li>
