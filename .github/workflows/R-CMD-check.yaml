@@ -44,9 +44,17 @@ jobs:
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
 
-      - name: Add Windows GNU target
+      # Rust 1.101.0 builds a DLL for x86_64-pc-windows-gnu that dies with an
+      # access violation (0xC0000005) on its first call when linked with the
+      # GNU ld of Rtools45; 1.100.1 does not (measured 2026-12-28 on this
+      # runner, same sources). CRAN's Windows machines use an older Rust.
+      # Remove the pin once Rtools or Rust fixes it.
+      - name: Pin Rust on Windows
         if: runner.os == 'Windows'
-        run: rustup target add x86_64-pc-windows-gnu
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal --target x86_64-pc-windows-gnu
+          rustup default 1.100.1
+          rustc --version
 
       - name: Cache Cargo
         uses: actions/cache@v6
