@@ -179,14 +179,13 @@ if (identical(Sys.info()[["sysname"]], "Darwin")) {
 #
 # The Rust release profile builds without LTO (see src/rust/Cargo.toml), which
 # leaves the static library with ~150k global symbols. Linked as is, they are
-# all exported from the package's shared object and their names alone add
-# ~50 MB to it. Export only the R entry point, drop unreferenced sections and
-# keep local symbols out of the output. GNU ld turns the hidden symbols into
-# locals only after --discard-all has run, and std's debug info comes along, so
-# on Linux the linked object is run through `strip -x -S` instead; `strip -s`
-# would also drop the global symbols R CMD check inspects. Windows already
-# restricts exports with polyglotSQL-win.def; other systems keep the default
-# link.
+# all exported from the package's shared object. Export only the R entry point
+# and drop unreferenced sections. The symbol table and the debugging
+# information are left as the linker writes them: the CRAN policy asks
+# packages not to remove symbols from shared objects (it gets in the way of
+# sanitizers and debuggers), so nothing is stripped, neither with linker flags
+# nor after the link. Windows already restricts exports with
+# polyglotSQL-win.def; other systems keep the default link.
 #
 # The Rust standard library references the C library's abort() from the
 # handlers it runs when a panic cannot be unwound (a panic while handling
@@ -200,14 +199,13 @@ if (identical(Sys.info()[["sysname"]], "Darwin")) {
 # alias of `___wrap_abort` (`-alias`). Either way the linked object has no
 # `abort` symbol left.
 .link_flags <- ""
-.strip_shlib <- ""
 if (!is_debug && !is_wasm) {
   sysname <- Sys.info()[["sysname"]]
   if (identical(sysname, "Darwin")) {
     .link_flags <- paste(
       "-Wl,-alias,___wrap_abort,_abort",
       "-Wl,-exported_symbol,_R_init_polyglotSQL",
-      "-Wl,-dead_strip -Wl,-x"
+      "-Wl,-dead_strip"
     )
   } else if (identical(sysname, "Linux")) {
     .link_flags <- paste(
@@ -215,7 +213,6 @@ if (!is_debug && !is_wasm) {
       "-Wl,--exclude-libs,ALL",
       "-Wl,--gc-sections"
     )
-    .strip_shlib <- "if command -v strip >/dev/null 2>&1; then strip -x -S $(SHLIB); fi"
   }
 }
 
@@ -253,8 +250,7 @@ new_txt <- gsub("@CRAN_FLAGS@", .cran_flags, mv_txt) |>
   gsub("@TARGET@", .target, x = _) |>
   gsub("@PANIC_EXPORTS@", .panic_exports, x = _) |>
   gsub("@MACOS_DEPLOYMENT@", .macos_deployment, x = _) |>
-  gsub("@LINK_FLAGS@", .link_flags, x = _) |>
-  gsub("@STRIP_SHLIB@", .strip_shlib, x = _, fixed = TRUE)
+  gsub("@LINK_FLAGS@", .link_flags, x = _)
 
 message("Writing `", mv_ofp, "`.")
 con <- file(mv_ofp, open = "wb")

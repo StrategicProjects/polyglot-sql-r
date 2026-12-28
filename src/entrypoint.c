@@ -9,6 +9,8 @@
 #include <unistd.h>
 #endif
 
+#include <R_ext/Rdynload.h>
+
 void R_init_polyglotSQL_extendr(void *dll);
 void register_extendr_panic_hook(void);
 
@@ -26,6 +28,8 @@ void R_init_polyglotSQL(void *dll) {
 #endif
     register_extendr_panic_hook();
     R_init_polyglotSQL_extendr(dll);
+    // Native routines are only reachable through their registered symbols.
+    R_forceSymbols((DllInfo *) dll, TRUE);
 }
 
 // Replacement for the C library's abort(), reached from the Rust standard
