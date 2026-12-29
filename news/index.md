@@ -2,7 +2,7 @@
 
 ## polyglotSQL 0.1.5
 
-- Updated the embedded `polyglot-sql` engine from 0.14.6 to 0.14.10
+- Updated the embedded `polyglot-sql` engine from 0.14.6 to 0.14.12
   (upstream changelog:
   <https://github.com/tobilg/polyglot/blob/main/CHANGELOG.md>).
   Highlights inherited by the R API:
@@ -28,10 +28,31 @@
   - DuckDB accepts `TABLESAMPLE 10 PERCENT` and `TABLESAMPLE 10%`
     without parentheses; generating SQL with line comments such as
     `--/*/` no longer fails.
+  - Standalone expressions that start with nested parentheses or with a
+    scalar subquery, such as `((x)) * 2` and `(SELECT 1) IS NOT NULL`,
+    now parse; `NOT a LIKE b` and `NOT a ILIKE b` expose their columns
+    to lineage and analysis.
+  - Dialect-specific date truncation calls round-trip with their unit
+    and time zone (BigQuery `WEEK(MONDAY)`, the third argument of
+    PostgreSQL `DATE_TRUNC`); ClickHouse query parameters accept
+    keywords as names (`{from:DateTime}`); in Spark, Databricks and
+    Hive, `ORDER BY` and `LIMIT` after `FROM VALUES` apply to the
+    enclosing query; DuckDB to DataFusion keeps fractional results of
+    integer division.
 - The local patch to the vendored engine introduced in 0.1.4 is gone:
   engine 0.14.7 includes the fix for the build-time regression
   (<https://github.com/tobilg/polyglot/issues/605>), so the vendored
   sources are again identical to the crates.io releases.
+- The shared library is no longer stripped. Since 0.1.2 the build
+  removed local symbols and debugging information from it on Linux
+  (`strip -x -S` after linking) and local symbols on macOS (`-Wl,-x`) to
+  reduce the installed size. The CRAN policy asks packages not to remove
+  symbols from shared objects, and doing so makes sanitizers and
+  debuggers harder to use, so both steps are gone. The library still
+  exports only its R entry point. The installed package is larger on
+  Linux and macOS as a result.
+- Native routines are registered with `R_forceSymbols()`, so they can
+  only be called through their registered symbols.
 - `inst/COPYRIGHTS` reproduces the Unicode License v3 notice of the
   vendored crates distributed under it (`unicode-ident` and the new
   `yoke` and `zerofrom`, which the engine now uses to share query nodes
